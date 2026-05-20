@@ -1,0 +1,35 @@
+﻿@model Member
+
+<div class="container mt-5">
+
+    <h2>Create Member</h2>
+
+    <form asp-area="Admin"
+          asp-controller="Member"
+          asp-action="Create"
+          method="post">
+
+        <div class="mb-3">
+            <label>Name</label>
+            <input asp-for="Name" class="form-control" placeholder="Enter name" />
+        </div>
+
+        <div class="mb-3">
+            <label>Profession</label>
+            <select asp-for="ProfessionId" class="form-control">
+                <option value="">Select Profession</option>
+                @*  *@
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Create
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Back
+        </a>
+
+    </form>
+
+</div>

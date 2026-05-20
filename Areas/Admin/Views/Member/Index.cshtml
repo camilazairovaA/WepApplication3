@@ -1,0 +1,56 @@
+﻿@model List<Member>
+
+<div class="container mt-5">
+
+    <a asp-area="Admin"
+           asp-controller="Member"
+           asp-action="Create"
+           class="btn btn-success mb-3">
+        Create Member
+    </a>
+
+    <table class="table table-bordered">
+
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Profession</th>
+                <th>Settings</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Id</td>
+                    <td>@item.Name</td>
+                    <td>@item.Profession?.Name</td>
+
+                    <td>
+                        <a asp-area="Admin"
+                               asp-controller="Member"
+                               asp-action="Edit"
+                               asp-route-id="@item.Id"
+                               class="btn btn-warning">
+                            Edit
+                        </a>
+
+                        <a asp-area="Admin"
+                               asp-controller="Member"
+                               asp-action="Delete"
+                               asp-route-id="@item.Id"
+                               class="btn btn-danger">
+                            Inactivate
+                        </a>
+                    </td>
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</div>
